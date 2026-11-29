@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="AI Fundamentals — Junior Edition, Chapter 1: What is AI?">
+<title>AI Fundamentals | Chapter 1 — What is AI?</title>
+<style>
+:root{--ink:#151827;--muted:#687084;--paper:#f4f5f8;--white:#fff;--blue:#3446e8;--blue2:#e9ebff;--teal:#159b91;--teal2:#e2f5f1;--orange:#c47a20;--orange2:#fff1dc;--line:#dfe2ea;--shadow:0 12px 35px rgba(25,32,60,.08)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:inherit}.shell{max-width:1180px;margin:auto;padding:0 24px}
+header{background:#0c0d13;color:#fff;padding:18px 0 54px;position:relative;overflow:hidden}
+header:after{content:"";position:absolute;width:430px;height:430px;border:1px solid #3039a5;border-radius:50%;right:-90px;top:-180px;box-shadow:0 0 0 35px #15172a,0 0 0 70px #111321}
+.topline{font:700 11px/1.4 ui-monospace,monospace;letter-spacing:2px;color:#9da6ff;text-transform:uppercase;position:relative;z-index:1}
+.hero{max-width:760px;position:relative;z-index:1;padding-top:55px}
+.kicker{display:inline-block;border:1px solid #727df5;color:#b9c0ff;padding:5px 12px;font:700 11px ui-monospace,monospace;letter-spacing:2px;text-transform:uppercase}
+h1{font:700 clamp(42px,7vw,76px)/.98 Georgia,serif;letter-spacing:-2px;margin:22px 0 18px}h1 span{display:block;color:#aab1ff;font-weight:400}
+.hero p{font-size:18px;color:#c4c7d2;max-width:650px}
+.flow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:35px;color:#cdd1ff;font:700 11px ui-monospace,monospace;letter-spacing:1px}
+.flow b{border:1px solid #4654ff;border-radius:50px;padding:10px 15px}.flow i{color:#6975ff;font-style:normal}
+nav{position:sticky;top:0;background:#fff;z-index:20;border-bottom:1px solid var(--line);box-shadow:0 3px 14px #1518270a}
+.navinner{display:flex;gap:6px;overflow:auto;padding-top:10px;padding-bottom:10px}
+nav button{border:0;background:transparent;color:#596174;padding:11px 14px;border-radius:9px;font-weight:700;white-space:nowrap;cursor:pointer}
+nav button.active,nav button:hover{background:var(--blue2);color:var(--blue)}
+main{padding:34px 0 70px}.view{display:none}.view.active{display:block}
+.sectionhead{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:0 0 22px}.eyebrow{font:700 11px ui-monospace,monospace;letter-spacing:2px;color:var(--blue);text-transform:uppercase}
+h2{font:700 clamp(28px,4vw,40px)/1.1 Georgia,serif;margin:7px 0 0;letter-spacing:-.6px}h3{font-size:19px;line-height:1.25;margin:0 0 9px}p{margin:8px 0 14px}.muted{color:var(--muted)}.small{font-size:13px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:17px}.card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:22px;box-shadow:var(--shadow)}.span4{grid-column:span 4}.span6{grid-column:span 6}.span8{grid-column:span 8}.span12{grid-column:span 12}
+.stat{font:700 35px Georgia,serif;color:var(--blue)}.statlabel{font-size:13px;color:var(--muted)}
+.callout{padding:18px 20px;border-left:4px solid var(--blue);background:var(--blue2);border-radius:0 12px 12px 0;margin:18px 0}.callout.teal{border-color:var(--teal);background:var(--teal2)}.callout.orange{border-color:var(--orange);background:var(--orange2)}
+.pill{display:inline-block;border-radius:99px;padding:4px 9px;font:700 10px ui-monospace,monospace;letter-spacing:1px;text-transform:uppercase;background:var(--teal2);color:#087c73}
+.lesson{display:grid;grid-template-columns:52px 1fr;gap:14px;padding:18px 0;border-bottom:1px solid var(--line)}.lesson:last-child{border:0}.num{font:700 17px ui-monospace,monospace;color:var(--blue)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}.step{background:#fff;border:1px solid var(--line);padding:17px;border-radius:12px}.step strong{display:block;color:var(--blue);font:700 12px ui-monospace,monospace;margin-bottom:8px}.step p{font-size:13px;margin:0}
+.examples{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.example{border:1px solid var(--line);border-top:3px solid var(--teal);padding:15px;background:#fff;border-radius:8px}.example.bad{border-top-color:var(--orange)}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:14px}th,td{padding:12px;border:1px solid var(--line);text-align:left}th{background:#f0f1f7;font-size:11px;letter-spacing:.7px;text-transform:uppercase}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}.btn{border:0;background:var(--blue);color:#fff;padding:11px 16px;border-radius:9px;font-weight:700;cursor:pointer}.btn.secondary{background:#eef0f7;color:#333b50}.btn:hover{filter:brightness(.95)}
+.quizq{padding:18px 0;border-bottom:1px solid var(--line)}.quizq p{font-weight:700;margin:0 0 12px}.option{display:flex;gap:9px;align-items:flex-start;padding:8px 10px;margin:5px 0;border:1px solid var(--line);border-radius:9px;background:#fff;cursor:pointer}.option:hover{border-color:#8790ff}.option input{margin-top:5px;accent-color:var(--blue)}
+.feedback{padding:15px;border-radius:10px;margin-top:15px;display:none}.feedback.show{display:block}.correct{background:var(--teal2);color:#086d65}.incorrect{background:var(--orange2);color:#80500f}
+.gamegrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.gameitem{background:#fff;border:1px solid var(--line);padding:14px;border-radius:10px}.gameitem strong{display:block;min-height:42px}.gameitem select{width:100%;margin-top:8px;padding:8px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.progressbar{height:9px;background:#e6e8f0;border-radius:99px;overflow:hidden}.progressbar span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),#18a99b);transition:width .25s}
+input[type=text],textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:9px;font:inherit;background:#fff}textarea{min-height:95px;resize:vertical}
+.glossary{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.term{padding:14px;background:#fff;border:1px solid var(--line);border-radius:10px}.term b{color:var(--blue)}
+footer{background:#0c0d13;color:#aeb3c2;padding:25px 0;font-size:12px}footer .shell{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media(max-width:760px){.span4,.span6,.span8{grid-column:span 12}.steps{grid-template-columns:repeat(2,1fr)}.gamegrid{grid-template-columns:repeat(2,1fr)}.sectionhead{align-items:start;flex-direction:column}.examples,.glossary{grid-template-columns:1fr}.shell{padding:0 16px}.hero{padding-top:38px}}
+@media print{nav,.actions,footer{display:none!important}body{background:#fff}.view{display:block!important;page-break-after:always}.card{box-shadow:none}}
+</style>
+</head>
+<body>
+<header>
+ <div class="shell">
+  <div class="topline">THE LEVEL UP COMPANY · HANDBOOK 01</div>
+  <div class="hero">
+   <span class="kicker">Junior Edition · Grade 6</span>
+   <h1>AI <span>Fundamentals</span></h1>
+   <p><b>Chapter One — What is AI?</b> You already used it seven times today. Discover where it appears, how it learns, and why its guesses are not always right.</p>
+   <div class="flow"><b>EXAMPLES</b><i>→</i><b>PATTERN</b><i>→</i><b>GUESS</b><i>→</i><b>FIX</b><i>↻</i></div>
+  </div>
+ </div>
+</header>
+<nav><div class="shell navinner">
+ <button class="active" data-view="home">Overview</button><button data-view="learn">Learn</button><button data-view="games">Games & Activities</button><button data-view="lab">AI Detective Lab</button><button data-view="quiz">Checkpoint Quiz</button><button data-view="words">Glossary & Recap</button>
+</div></nav>
+<main class="shell">
+<section class="view active" id="home">
+ <div class="sectionhead"><div><div class="eyebrow">Chapter One · Start here</div><h2>Your AI learning dashboard</h2><p class="muted">A digital companion to the AI Fundamentals Junior Edition chapter.</p></div><span class="pill">Grade 6</span></div>
+ <div class="grid">
+  <div class="card span4"><div class="stat">04</div><div class="statlabel">Big learning steps</div><p class="small">Collect examples, spot patterns, guess, and fix.</p></div>
+  <div class="card span4"><div class="stat">10</div><div class="statlabel">Everyday AI examples</div><p class="small">From face unlock to video suggestions.</p></div>
+  <div class="card span4"><div class="stat">05</div><div class="statlabel">Checkpoint questions</div><p class="small">Test what you understood at the end.</p></div>
+  <div class="card span8">
+   <div class="eyebrow">Your progress</div><h3>Chapter completion</h3><p class="small">Complete the quiz and activities to track your progress on this device.</p>
+   <div class="progressbar"><span id="progressFill"></span></div><p class="small" id="progressText">0 of 3 learning tasks completed</p>
+   <div class="actions"><button class="btn" onclick="showView('learn')">Start learning →</button><button class="btn secondary" onclick="showView('quiz')">Take the quiz</button></div>
+  </div>
+  <div class="card span4"><div class="eyebrow">Core idea</div><h3>What is AI?</h3><p>AI is a machine that learns from examples instead of being told the rules — and then makes a good guess about something it has never seen before.</p></div>
+  <div class="card span12">
+   <div class="eyebrow">By the last page, you will be able to</div>
+   <div class="grid">
+    <div class="span6">□ Explain what AI is without using the word “smart”.</div><div class="span6">□ Identify AI systems used in everyday life.</div>
+    <div class="span6">□ Tell a machine, robot, and AI apart.</div><div class="span6">□ Explain the four steps AI uses to learn.</div>
+    <div class="span6">□ Spot ways AI can make mistakes.</div>
+   </div>
+  </div>
+ </div>
+</section>
+<section class="view" id="learn">
+ <div class="sectionhead"><div><div class="eyebrow">Part I · The lesson</div><h2>Understand artificial intelligence</h2><p class="muted">Read each section and connect it to examples from daily life.</p></div></div>
+ <div class="card">
+  <div class="eyebrow">01 · Start with a guess</div><h3>Seven times today, a machine guessed something about you</h3>
+  <p>Think about an ordinary day. Your phone may recognise your face, a video app may suggest what to watch, a map may choose a road, and your keyboard may finish a word. Each system makes a prediction based on patterns it has learned.</p>
+  <div class="examples">
+   <div class="example"><b>7:00 · Face unlock</b><p class="small">It guesses: “This face is probably the owner.”</p></div>
+   <div class="example"><b>7:20 · Video suggestions</b><p class="small">It guesses which video you may watch next.</p></div>
+   <div class="example"><b>8:05 · Maps</b><p class="small">It guesses which road may be faster.</p></div>
+   <div class="example"><b>1:30 · Keyboard</b><p class="small">It guesses which word you may type next.</p></div>
+   <div class="example"><b>4:00 · Camera</b><p class="small">It detects a face and adjusts the photo.</p></div>
+   <div class="example"><b>7:15 · Junk-mail filter</b><p class="small">It guesses whether a message is junk.</p></div>
+  </div>
+  <div class="callout"><b>Core idea:</b> AI learns from examples instead of being given every rule by a person. It uses what it learned to make a prediction about something new.</div>
+ </div>
+ <div class="card" style="margin-top:18px">
+  <div class="eyebrow">02 · You already know how</div><h3>People learn from examples too</h3>
+  <div class="lesson"><div class="num">01</div><div><b>Footsteps on the stairs</b><p class="small">You recognise a familiar person's footsteps after hearing them many times.</p></div></div>
+  <div class="lesson"><div class="num">02</div><div><b>Your friend's handwriting</b><p class="small">You recognise it without writing down an exact rule for every letter.</p></div></div>
+  <div class="lesson"><div class="num">03</div><div><b>The school bus</b><p class="small">You recognise its familiar engine sound from previous experiences.</p></div></div>
+  <div class="lesson"><div class="num">04</div><div><b>A ripe mango or rain coming</b><p class="small">You use several clues and experiences to make a judgement.</p></div></div>
+  <div class="callout teal"><b>Try it:</b> Think of a way you recognise a familiar sound, object, or place. Did someone teach you a strict rule, or did you learn from many examples?</div>
+ </div>
+ <div class="card" style="margin-top:18px">
+  <div class="eyebrow">03 · The old way and the AI way</div><h3>Rules can break when something unusual appears</h3>
+  <p>A simple rule such as “four legs + a tail + fur = cat” can incorrectly include a dog or goat. It can also reject a real cat with no tail. Real life has too many variations for a short list of rules.</p>
+  <div class="grid">
+   <div class="span6 callout orange"><b>Told the rule</b><p class="small">A person writes a fixed instruction. An unusual example can break it.</p></div>
+   <div class="span6 callout"><b>Shown examples</b><p class="small">A learning system studies many labelled examples and finds patterns.</p></div>
+  </div>
+  <p><b>New words:</b> Artificial means made by people. Intelligence means being able to work things out. Together, artificial intelligence describes a thinking-type task done by a machine people built.</p>
+ </div>
+ <div class="card" style="margin-top:18px">
+  <div class="eyebrow">04 · Easy to mix up</div><h3>Software, machine, robot, and AI are not the same</h3>
+  <table><thead><tr><th>Thing</th><th>What it means</th><th>Example from the chapter</th></tr></thead><tbody>
+   <tr><td>Software</td><td>Instructions or programs that run on a computer.</td><td>Calculator</td></tr>
+   <tr><td>Machine</td><td>A physical device that performs a task.</td><td>Washing machine</td></tr>
+   <tr><td>Robot</td><td>A machine with a physical body that can carry out actions.</td><td>Remote-control car (example in the chapter)</td></tr>
+   <tr><td>AI</td><td>A system that learns patterns from examples and makes predictions.</td><td>Junk-mail filter</td></tr>
+  </tbody></table>
+  <div class="callout"><b>Remember:</b> A robot is the body; AI is the brain. Most AI you use has no body at all — it lives inside an app.</div>
+ </div>
+ <div class="card" style="margin-top:18px">
+  <div class="eyebrow">05 · The most important limit</div><h3>Every AI is built for a particular job</h3>
+  <p>The chapter calls this <b>Narrow AI</b>: an AI built for one job. A chess program may play chess extremely well but cannot make a sandwich or do every other task.</p>
+  <div class="examples">
+   <div class="example"><b>Face unlock</b><p class="small">Checks whether a face matches the phone's owner.</p></div>
+   <div class="example"><b>Map app</b><p class="small">Predicts which road may be fastest.</p></div>
+   <div class="example"><b>Voice typing</b><p class="small">Turns spoken words into text.</p></div>
+   <div class="example"><b>Translate app</b><p class="small">Predicts a translation between languages.</p></div>
+   <div class="example"><b>Photo search</b><p class="small">Finds pictures matching a search such as “dog”.</p></div>
+   <div class="example"><b>Cricket ball tracker</b><p class="small">Predicts where a ball would travel.</p></div>
+  </div>
+  <div class="callout orange"><b>General AI</b> would be able to do any job a person can. The chapter explains that this does not exist today; current AI systems are Narrow AI.</div>
+ </div>
+ <div class="card" style="margin-top:18px">
+  <div class="eyebrow">06 · How it works</div><h3>Four steps — the same four, every time</h3>
+  <div class="steps">
+   <div class="step"><strong>01 · COLLECT</strong><h3>Examples</h3><p>Gather photos, messages, sounds, or numbers. More useful examples can help.</p></div>
+   <div class="step"><strong>02 · SPOT</strong><h3>Patterns</h3><p>Find things that often go together in the examples.</p></div>
+   <div class="step"><strong>03 · GUESS</strong><h3>Predict</h3><p>Use the pattern to make a guess about something new.</p></div>
+   <div class="step"><strong>04 · FIX</strong><h3>Improve</h3><p>Use corrections so the same mistake is less likely next time.</p></div>
+  </div>
+  <div class="callout teal">A junk-mail filter learns from many emails. If you mark a real email as “not junk”, that correction can help improve future guesses.</div>
+ </div>
+ <div class="card" style="margin-top:18px">
+  <div class="eyebrow">07 · The other half of the story</div><h3>AI can get things wrong</h3>
+  <p>AI makes guesses, not guarantees. It can fail when the new situation is different from the examples it learned from.</p>
+  <div class="examples">
+   <div class="example bad"><b>Autocorrect</b><p class="small">Changes a name into a more common word.</p></div>
+   <div class="example bad"><b>Face unlock</b><p class="small">May fail with a new haircut, cap, or poor lighting.</p></div>
+   <div class="example bad"><b>Maps</b><p class="small">May suggest a road that has just closed.</p></div>
+   <div class="example bad"><b>Voice typing</b><p class="small">May hear a less familiar name incorrectly.</p></div>
+  </div>
+  <div class="callout orange"><b>Important:</b> AI does not have feelings like a person. A system can sound confident and still make a wrong guess. Check important answers.</div>
+ </div>
+ <div class="actions"><button class="btn" onclick="markDone('learn');showView('games')">I finished this lesson →</button></div>
+</section>
+<section class="view" id="games">
+ <div class="sectionhead"><div><div class="eyebrow">Game 01</div><h2>AI, or not AI?</h2><p class="muted">Choose whether each item learns from examples or follows a fixed rule.</p></div></div>
+ <div class="card">
+  <div class="gamegrid" id="gameGrid"></div>
+  <div class="actions"><button class="btn" onclick="checkGame()">Check my answers</button><button class="btn secondary" onclick="resetGame()">Reset</button></div>
+  <div id="gameFeedback" class="feedback"></div>
+ </div>
+ <div class="card" style="margin-top:18px">
+  <div class="eyebrow">Game 02 · One job only</div><h3>Match each AI to its job</h3>
+  <p class="muted">Choose the one job each system is designed to do.</p>
+  <div id="matchGame"></div>
+  <div class="actions"><button class="btn" onclick="checkMatch()">Check matches</button></div><div id="matchFeedback" class="feedback"></div>
+ </div>
+ <div class="card" style="margin-top:18px">
+  <div class="eyebrow">Game 03 · What was it missing?</div><h3>Find the missing example</h3>
+  <p>A phone fails to recognise its owner after the owner wears a cap. What might have been missing from the examples used to teach it?</p>
+  <label class="option"><input type="radio" name="missing" value="a"> It only saw the person's face without a cap.</label>
+  <label class="option"><input type="radio" name="missing" value="b"> It learned from traffic patterns.</label>
+  <label class="option"><input type="radio" name="missing" value="c"> It had too many pictures of fruit.</label>
+  <button class="btn" onclick="checkMissing()">Check answer</button><div id="missingFeedback" class="feedback"></div>
+ </div>
+</section>
+<section class="view" id="lab">
+ <div class="sectionhead"><div><div class="eyebrow">Lab 01 · AI Detective</div><h2>Find AI in your world</h2><p class="muted">Look around your classroom, home, or phone. Record three systems you actually use.</p></div></div>
+ <div class="card">
+  <p class="small">For each example, be specific: what did it learn from, and what is it guessing?</p>
+  <table><thead><tr><th>What it is</th><th>What it learned from</th><th>What it is guessing</th></tr></thead><tbody>
+   <tr><td><input type="text" id="lab1a" placeholder="Example: map app"></td><td><input type="text" id="lab1b" placeholder="Past traffic speeds"></td><td><input type="text" id="lab1c" placeholder="Fastest road"></td></tr>
+   <tr><td><input type="text" id="lab2a"></td><td><input type="text" id="lab2b"></td><td><input type="text" id="lab2c"></td></tr>
+   <tr><td><input type="text" id="lab3a"></td><td><input type="text" id="lab3b"></td><td><input type="text" id="lab3c"></td></tr>
+  </tbody></table>
+  <div style="margin-top:18px"><label for="labReflection"><b>What happens when one of these systems guesses wrong — and who might that affect?</b></label><textarea id="labReflection" placeholder="Write your thoughts here..."></textarea></div>
+  <div style="margin-top:18px"><label for="labPartner"><b>Compare with a partner: did they list something you did not think was AI? Why?</b></label><textarea id="labPartner" placeholder="Write your comparison here..."></textarea></div>
+  <div class="actions"><button class="btn" onclick="saveLab()">Save lab on this device</button><button class="btn secondary" onclick="window.print()">Print lab</button></div><div id="labFeedback" class="feedback"></div>
+ </div>
+ <div class="callout teal"><b>Places to hunt:</b> In your pocket (unlocking, typing, photos, maps); on the road (route apps and number-plate readers); at home and on TV (recommendations, weather forecasts, and sports tracking). Check whether each one learns from examples or simply follows a fixed rule.</div>
+</section>
+<section class="view" id="quiz">
+ <div class="sectionhead"><div><div class="eyebrow">Checkpoint 01</div><h2>Test what you know</h2><p class="muted">Five questions based on the chapter. Choose your answers, then submit.</p></div><span class="pill">5 questions</span></div>
+ <div class="card">
+  <form id="quizForm">
+   <div class="quizq"><p>Q1. Which one is AI?</p>
+    <label class="option"><input type="radio" name="q1" value="a"> A calculator</label><label class="option"><input type="radio" name="q1" value="b"> A doorbell</label><label class="option"><input type="radio" name="q1" value="c"> An app that types what you say</label><label class="option"><input type="radio" name="q1" value="d"> A torch</label></div>
+   <div class="quizq"><p>Q2. True or false: AI is told the rules by a person.</p><label class="option"><input type="radio" name="q2" value="true"> True</label><label class="option"><input type="radio" name="q2" value="false"> False</label></div>
+   <div class="quizq"><p>Q3. True or false: a machine that can do every human job exists today.</p><label class="option"><input type="radio" name="q3" value="true"> True</label><label class="option"><input type="radio" name="q3" value="false"> False</label></div>
+   <div class="quizq"><p>Q4. Fill in the blank: a robot is the body, and AI is the ______.</p><label class="option"><input type="radio" name="q4" value="body"> Body</label><label class="option"><input type="radio" name="q4" value="brain"> Brain</label><label class="option"><input type="radio" name="q4" value="screen"> Screen</label></div>
+   <div class="quizq"><p>Q5. Which sentence is wrong?</p><label class="option"><input type="radio" name="q5" value="a"> AI needs examples to learn.</label><label class="option"><input type="radio" name="q5" value="b"> AI has feelings like a person.</label><label class="option"><input type="radio" name="q5" value="c"> Junk-mail filters use AI.</label><label class="option"><input type="radio" name="q5" value="d"> AI finds patterns and then guesses.</label></div>
+   <div class="actions"><button class="btn" type="button" onclick="submitQuiz()">Submit answers</button><button class="btn secondary" type="reset" onclick="document.getElementById('quizFeedback').className='feedback'">Try again</button></div>
+  </form>
+  <div id="quizFeedback" class="feedback"></div>
+ </div>
+</section>
+<section class="view" id="words">
+ <div class="sectionhead"><div><div class="eyebrow">Back of the book</div><h2>Glossary & chapter recap</h2><p class="muted">Review the key words and ideas before you finish.</p></div></div>
+ <div class="glossary">
+  <div class="term"><b>Artificial</b><p class="small">Made by people.</p></div>
+  <div class="term"><b>Intelligence</b><p class="small">Being able to work things out.</p></div>
+  <div class="term"><b>Artificial Intelligence (AI)</b><p class="small">A machine system that learns patterns from examples and makes predictions.</p></div>
+  <div class="term"><b>Pattern</b><p class="small">Something that repeats or appears connected across examples.</p></div>
+  <div class="term"><b>Narrow AI</b><p class="small">AI built for one particular job.</p></div>
+  <div class="term"><b>General AI</b><p class="small">An idea of AI that could do any job a person can; the chapter says it does not exist today.</p></div>
+  <div class="term"><b>Guess / prediction</b><p class="small">The likely answer a system produces based on what it learned.</p></div>
+  <div class="term"><b>Examples</b><p class="small">The photos, messages, sounds, numbers, or other information used for learning.</p></div>
+ </div>
+ <div class="card" style="margin-top:18px"><div class="eyebrow">Five things to remember</div>
+  <div class="lesson"><div class="num">01</div><div>AI learns from examples instead of following only a rule written by a person.</div></div>
+  <div class="lesson"><div class="num">02</div><div>AI makes guesses based on patterns. A good guess is still a guess.</div></div>
+  <div class="lesson"><div class="num">03</div><div>Every AI system today is designed for a particular job. This is called Narrow AI.</div></div>
+  <div class="lesson"><div class="num">04</div><div>A robot is the body; AI is the brain. They do not have to exist together.</div></div>
+  <div class="lesson"><div class="num">05</div><div>Corrections help a learning system improve. Always check important AI answers.</div></div>
+  <div class="callout teal"><b>Final thought:</b> A machine can give the right answer without understanding anything — which is exactly why you still have to check it.</div>
+  <div class="actions"><button class="btn" onclick="markDone('recap');showView('home')">Finish chapter ✓</button><button class="btn secondary" onclick="showView('quiz')">Review quiz</button></div>
+ </div>
+</section>
+</main>
+<footer><div class="shell"><span>AI FUNDAMENTALS · JUNIOR EDITION · CHAPTER 1</span><span>Learning resource based on the supplied Chapter 1 PDF</span></div></footer>
+<script>
+const buttons=[...document.querySelectorAll('nav button')];
+function showView(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));buttons.forEach(b=>b.classList.toggle('active',b.dataset.view===id));window.scrollTo({top:0,behavior:'smooth'});}
+buttons.forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
+let done=JSON.parse(localStorage.getItem('aiChapterDone')||'{}');
+function markDone(k){done[k]=true;localStorage.setItem('aiChapterDone',JSON.stringify(done));updateProgress()}
+function updateProgress(){let n=['learn','quiz','recap'].filter(k=>done[k]).length;document.getElementById('progressFill').style.width=(n/3*100)+'%';document.getElementById('progressText').textContent=n+' of 3 learning tasks completed';}
+updateProgress();
+const gameItems=[['A calculator','N'],['Face unlock','Y'],['A ceiling fan regulator','N'],['Junk-mail filter','Y'],['A remote-control car','N'],['Voice typing','Y'],['A microwave timer','N'],['Photo search for “dog”','Y'],['A traffic light on a fixed timer','N'],['Map choosing a faster road','Y'],['A washing machine cycle','N'],['Video suggestions','Y'],['A torch','N'],['Translate app','Y'],['A doorbell','N'],['Ball-tracking in cricket','Y']];
+document.getElementById('gameGrid').innerHTML=gameItems.map((x,i)=>`<div class="gameitem"><strong>${i+1}. ${x[0]}</strong><select id="g${i}"><option value="">Choose…</option><option value="Y">Yes — AI</option><option value="N">No — not AI</option></select></div>`).join('');
+function checkGame(){let correct=0,answered=0;gameItems.forEach((x,i)=>{let v=document.getElementById('g'+i).value;if(v)answered++;if(v===x[1])correct++});let f=document.getElementById('gameFeedback');f.className='feedback show '+(correct===16?'correct':'incorrect');f.textContent=`You got ${correct} of 16 correct (${answered} answered). The key test: did it learn from examples, or did a person write a fixed rule?`;}
+function resetGame(){gameItems.forEach((x,i)=>document.getElementById('g'+i).value='');document.getElementById('gameFeedback').className='feedback';}
+const matches=[['Voice typing','Turn speech into words'],['Photo search','Find dogs in your photos'],['Face unlock','Recognise your face'],['Translate app','Say it in another language'],['Map app','Pick a fast road'],['Junk-mail filter','Spot junk mail']];
+document.getElementById('matchGame').innerHTML=matches.map((m,i)=>`<div class="lesson"><div class="num">0${i+1}</div><div><b>${m[0]}</b><select id="m${i}" style="margin-top:7px;padding:9px;border:1px solid var(--line);border-radius:8px;width:100%"><option value="">Choose its job…</option>${matches.map((x,j)=>`<option value="${x[1]}">${x[1]}</option>`).join('')}</select></div></div>`).join('');
+function checkMatch(){let n=0;matches.forEach((m,i)=>{if(document.getElementById('m'+i).value===m[1])n++});let f=document.getElementById('matchFeedback');f.className='feedback show '+(n===6?'correct':'incorrect');f.textContent=`${n} of 6 matches are correct. Each AI in this chapter is designed for one particular job.`;}
+function checkMissing(){let v=document.querySelector('input[name="missing"]:checked');let f=document.getElementById('missingFeedback');f.className='feedback show '+(v&&v.value==='a'?'correct':'incorrect');f.textContent=v&&v.value==='a'?'Correct. The system may not have seen enough examples of the person wearing a cap.':'Not quite. Think about which new feature appeared that may not have been included in the training examples.';}
+function submitQuiz(){const key={q1:'c',q2:'false',q3:'false',q4:'brain',q5:'b'};let score=0,answered=0;Object.keys(key).forEach(q=>{let a=document.querySelector(`input[name="${q}"]:checked`);if(a){answered++;if(a.value===key[q])score++}});let f=document.getElementById('quizFeedback');f.className='feedback show '+(score===5?'correct':'incorrect');f.innerHTML=`<b>Your score: ${score}/5</b><br>${answered<5?'You answered '+answered+' of 5 questions. ':''}${score===5?'Excellent work — you understand the chapter.':'Review the lesson and try again. '}<br><br><b>Answer check:</b> 1. C — voice typing app; 2. False; 3. False; 4. Brain; 5. B — AI has feelings like a person.`;
+if(answered===5){markDone('quiz')}}
+function saveLab(){let vals=[];for(let i=1;i<=3;i++){vals.push(['a','b','c'].map(s=>document.getElementById('lab'+i+s).value))}let data={rows:vals,reflection:document.getElementById('labReflection').value,partner:document.getElementById('labPartner').value};localStorage.setItem('aiDetectiveLab',JSON.stringify(data));let f=document.getElementById('labFeedback');f.className='feedback show correct';f.textContent='Your lab has been saved in this browser on this device.';markDone('lab')}
+(function restoreLab(){try{let d=JSON.parse(localStorage.getItem('aiDetectiveLab')||'null');if(!d)return;d.rows.forEach((r,i)=>r.forEach((v,j)=>document.getElementById('lab'+(i+1)+'abc'[j]).value=v));document.getElementById('labReflection').value=d.reflection||'';document.getElementById('labPartner').value=d.partner||''}catch(e){}})();
+</script>
+</body></html>
